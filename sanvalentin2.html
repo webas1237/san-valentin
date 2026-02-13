@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 ¿Serás mi San Valentín? 💖</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f7b7cf 0%, #ff8c94 100%);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            color: #d83d66;
+            animation: fadeIn 1s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 { font-size: 2.5em; margin-bottom: 15px; }
+        p { font-size: 1.2em; line-height: 1.6; margin-bottom: 25px; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .button {
+            background-color: #e91e63;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .button:hover { transform: scale(1.1); background-color: #d83d66; }
+
+        /* Estilo para el botón "No" que se escapa */
+        #btnNo { background-color: #999; }
+
+        .heart {
+            position: absolute;
+            background-color: #ffcccc;
+            transform: rotate(-45deg);
+            animation: floatHeart 10s infinite;
+            opacity: 0;
+        }
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #ffcccc;
+            border-radius: 50%;
+        }
+        .heart::before { top: -50%; left: 0; }
+        .heart::after { top: 0; left: 50%; }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0px) rotate(-45deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-1000px) rotate(-45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="content">
+            <h1>¡Mi Amor! ❤️</h1>
+            <p>Eres la persona que ilumina mis días y hace que mi corazón lata más fuerte.</p>
+            <p>¿Me harías el honor de ser mi San Valentín este año?</p>
+            
+            <div class="btn-container">
+                <button class="button" onclick="aceptar()">¡SÍ! ¡Claro que sí!</button>
+                <button class="button" id="btnNo" onmouseover="moverBotonNo()">No...</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // Función cuando acepta
+    function aceptar() {
+        const content = document.getElementById('content');
+        content.innerHTML = `
+            <h1 style="font-size: 3em;">🍓✨</h1>
+            <p style="font-size: 1.5em; font-weight: bold;">¡Muchas gracias mi amor!</p>
+            <p style="font-size: 1.3em;">Te amo mi cachetona ❤️</p>
+        `;
+        // Lanzar más corazones al aceptar
+        for(let i=0; i<20; i++) { setTimeout(createHeart, i*100); }
+    }
+
+    // Función para que el botón "No" se mueva (opcional, para bromear)
+    function moverBotonNo() {
+        const btnNo = document.getElementById('btnNo');
+        const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+        btnNo.style.position = 'absolute';
+        btnNo.style.left = x + 'px';
+        btnNo.style.top = y + 'px';
+    }
+
+    // Lluvia de corazones de fondo
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.width = Math.random() * 20 + 10 + 'px';
+        heart.style.height = heart.style.width;
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = '100vh';
+        heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 6000);
+    }
+    setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
